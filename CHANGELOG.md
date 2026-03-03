@@ -8,6 +8,8 @@
 
 ### Bug Fixes 🐛
 
+- Include transaction span data in `contexts.trace.data` of the serialized event payload, consistent with how child span data is emitted ([#0000](https://github.com/getsentry/sentry-python/pull/0000))
+
 #### Openai
 
 - Attach response model with streamed Completions API by @alexander-alderman-webb in [#5557](https://github.com/getsentry/sentry-python/pull/5557)
