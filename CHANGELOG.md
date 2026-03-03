@@ -8,6 +8,10 @@
 
 ### Bug Fixes 🐛
 
+#### Tracing
+
+- Transaction data set via `set_data()` is now properly included in the serialized event under `contexts.trace.data`, consistent with how child span data is handled
+
 #### Openai
 
 - Attach response model with streamed Completions API by @alexander-alderman-webb in [#5557](https://github.com/getsentry/sentry-python/pull/5557)

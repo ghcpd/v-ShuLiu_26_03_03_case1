@@ -1123,6 +1123,39 @@ class Transaction(Span):
 
         return rv
 
+    def get_trace_context(self) -> "Dict[str, Any]":
+        """
+        Returns the trace context dictionary for this transaction.
+
+        The trace context includes the transaction's metadata (trace_id, span_id, etc.)
+        and all data set via set_data(). This data is included in the serialized event
+        under contexts.trace.data, making it available to downstream consumers.
+
+        :return: A dictionary containing the transaction's trace context, including
+                 transaction data set via set_data().
+        """
+        rv: "Dict[str, Any]" = {
+            "trace_id": self.trace_id,
+            "span_id": self.span_id,
+            "parent_span_id": self.parent_span_id,
+            "op": self.op,
+            "description": self.description,
+            "origin": self.origin,
+        }
+        if self.status:
+            rv["status"] = self.status
+
+        if self.containing_transaction:
+            rv["dynamic_sampling_context"] = (
+                self.containing_transaction.get_baggage().dynamic_sampling_context()
+            )
+
+        # Include all transaction data in the trace context
+        if self._data:
+            rv["data"] = dict(self._data)
+
+        return rv
+
     def get_baggage(self) -> "Baggage":
         """Returns the :py:class:`~sentry_sdk.tracing_utils.Baggage`
         associated with the Transaction.
