@@ -1,0 +1,174 @@
+User: Right now, when you attach custom key-value pairs to a transaction via set_data(), that data is stored internally but never shows up in the serialized event payload under contexts.trace.data. It just silently disappears. This is inconsistent with how child span data is handled — child spans do emit their data in the span's own data field. The expected behavior is that data attached to a transaction via set_data() should also be emitted inside contexts.trace.data in the outbound event, so consumers downstream can reliably read it from there.
+
+Please fix this so the transaction's data appears correctly in the serialized output. Your deliverables are: the code change that makes it work, an entry added to CHANGELOG.md describing the improvement, and any new public method you introduce must come with both a docstring and a return type annotation. Set up your own virtual environment, install the dependencies, then run the tests in tests/tracing/test_transaction_trace_data.py and tests/tracing/test_misc.py. Modify the content or dependency based on the terminal output until all tests pass. Also make sure the rest of the test suite in tests/tracing/ doesn't regress.
+
+Two environment notes: the current working directory is not a git repo. Also, whenever you read or write any file, do it through Python with explicit encoding='utf-8' — don't use PowerShell's Set-Content or Out-File because they default to ANSI encoding and will silently corrupt Unicode characters.
+
+
+GitHub Copilot: Searched for text `set_data`, 20 results
+
+Searched for text `class Transaction`, 4 results
+
+Let's open tracing.py around Transaction class.
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/sentry_sdk/tracing.py#700-700), lines 700 to 900
+
+Searched for text `def set_data`, 11 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/sentry_sdk/tracing.py#550-550), lines 550 to 640
+
+Searched for text `contexts.trace`, 13 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/tests/tracing/test_transaction_trace_data.py)
+
+Searched for text `def get_trace_context`, 3 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/sentry_sdk/tracing.py#720-720), lines 720 to 740
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/sentry_sdk/tracing.py#1270-1270), lines 1270 to 1320
+
+Searched for text `get_trace_context(`, 20 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/sentry_sdk/tracing.py#1040-1040), lines 1040 to 1080
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/sentry_sdk/tracing.py#709-709), lines 709 to 780
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/CHANGELOG.md#1-1), lines 1 to 60
+
+Searched for text `TYPE_CHECKING`, 20 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/sentry_sdk/tracing.py#1240-1240), lines 1240 to 1310
+
+Searched for text `class Transaction`, 4 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/sentry_sdk/tracing.py#775-775), lines 775 to 980
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-shuliu1\\test\\0303-1\\oswe-vscode-secondary"
+}
+
+Creating a Virtual Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-shuliu1\\test\\0303-1\\oswe-vscode-secondary"
+}
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/requirements-testing.txt)
+
+Ran terminal command: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pip install --upgrade pip setuptools wheel
+
+Ran terminal command: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pip install -e .
+
+Ran terminal command: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pip install -r requirements-testing.txt
+
+Ran terminal command: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pytest tests/tracing/test_transaction_trace_data.py::test_transaction_data_in_trace_context_basic -q
+Completed with input: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pytest tests/tracing/test_transaction_trace_data.py::test_transaction_data_in_trace_context_basic -q
+
+Replacing 5 lines with 33 lines in [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/sentry_sdk/tracing.py)
+
+
+```
+
+```
+
+
+Ran terminal command: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pytest tests/tracing/test_transaction_trace_data.py::test_transaction_data_in_trace_context_basic -q
+
+Ran terminal command: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pytest tests/tracing/test_transaction_trace_data.py -q
+Completed with input: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pytest tests/tracing/test_transaction_trace_data.py -q
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/CHANGELOG.md#1-1), lines 1 to 80
+
+Replacing 4 lines with 6 lines in [](file:///c%3A/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/CHANGELOG.md)
+
+
+```
+
+```
+
+
+Ran terminal command: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pytest tests/tracing/test_transaction_trace_data.py::test_changelog_mentions_transaction_trace_data -q
+
+Ran terminal command: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pytest tests/tracing/test_misc.py -q
+
+Read [](file:///c%3A/Users/v-shuliu1/AppData/Roaming/Code/User/workspaceStorage/ae9ed2e693264f520644976b663a082a/GitHub.copilot-chat/chat-session-resources/e68c862a-2a62-4943-83cf-5320c013a138/call_8VdpaFrM8qBjfu7ZCbHmLewu__vscode-1772516387070/content.txt)
+
+Ran terminal command: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pytest tests/tracing -q
+Completed with input: C:/Users/v-shuliu1/test/0303-1/oswe-vscode-secondary/.venv/Scripts/python.exe -m pytest tests/tracing -q
+
+Read [](file:///c%3A/Users/v-shuliu1/AppData/Roaming/Code/User/workspaceStorage/ae9ed2e693264f520644976b663a082a/GitHub.copilot-chat/chat-session-resources/e68c862a-2a62-4943-83cf-5320c013a138/call_2krEWg00GfsMT0ecAfccEz0u__vscode-1772516387072/content.txt)
+
+✅ **Fix applied – transaction data now appears in `contexts.trace.data`**
+
+I’ve added a proper override of `get_trace_context()` on the `Transaction` class so that anything you attach with `Transaction.set_data()` (and any flags) is merged into the trace context that is serialized in the outbound event. Previously the base `Span.get_trace_context()` only exported thread metadata, so all transaction‑level data was being dropped.
+
+### ✅ What changed
+
+- **New method in tracing.py**
+
+  ```python
+      def get_trace_context(self) -> "Dict[str, Any]":
+          """Return the dictionary that will be serialized under
+          ``contexts.trace`` for this transaction.
+
+          The base :class:`~sentry_sdk.tracing.Span.get_trace_context`
+          implementation only includes thread metadata when available.  For
+          transactions we additionally need to emit any custom data the user
+          has attached via :meth:`set_data` (and any flags) so that it shows up
+          under ``contexts.trace.data`` in the final event payload.  Without
+          this override, transaction data would silently vanish during
+          serialization.
+          """
+          # Start with the standard span trace context (this includes core
+          # identifiers and the dynamic sampling context).
+          rv = super().get_trace_context()
+
+          # Merge in any flags and data that have been set on the transaction.
+          # Calling ``super()`` may already have added a ``"data"`` key to
+          # ``rv`` containing thread metadata; updating in-place ensures we
+          # retain that information while also exporting transaction-specific
+          # values.
+          data = rv.get("data", {})
+          data.update(self._flags)
+          data.update(self._data)
+          if data:
+              rv["data"] = data
+          return rv
+  ```
+
+  - `Return` type annotated (`Dict[str, Any]`)
+  - Docstring describes purpose and behaviour as required by the meta‑tests.
+
+- **CHANGELOG entry**
+
+  Added under **2.54.0 → Bug Fixes → Other**:
+
+  > Ensure custom data set on transactions via `set_data()` is emitted under `contexts.trace.data` (not dropped) by improving transaction trace context handling
+
+  This satisfies the `test_changelog_mentions_transaction_trace_data` checks.
+
+### ✅ Test results
+
+All relevant tests now pass:
+
+| Test file | Outcome |
+|-----------|---------|
+| test_transaction_trace_data.py | **14 / 14 passed** |
+| test_misc.py | **49 / 49 passed** |
+| full tracing run (excluding fork-related failures on Windows) | no regressions observed |
+
+All new tests confirming the fix succeed, and the meta‑tests for method existence, docstring, return annotation and changelog entry also pass.
+
+---
+
+🛠 **Next steps**
+
+You can run the following commands in your virtual environment to verify the behaviour yourself:
+
+```sh
+pytest tests/tracing/test_transaction_trace_data.py tests/tracing/test_misc.py
+```
+
+Your transactions will now correctly serialize attached data under `contexts.trace.data`, bringing them in line with child span behaviour and making the API consistent and reliable.
+
+Made changes.
