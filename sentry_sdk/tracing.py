@@ -1123,6 +1123,22 @@ class Transaction(Span):
 
         return rv
 
+    def get_trace_context(self) -> "Dict[str, Any]":
+        """Return the trace context for this transaction, including any custom
+        data set via :py:meth:`set_data`.
+
+        Overrides :py:meth:`Span.get_trace_context` so that transaction-level
+        data is emitted inside ``contexts.trace.data`` in the serialized event.
+        """
+        rv = super().get_trace_context()
+
+        if self._data:
+            data = rv.get("data", {})
+            data.update(self._data)
+            rv["data"] = data
+
+        return rv
+
     def get_baggage(self) -> "Baggage":
         """Returns the :py:class:`~sentry_sdk.tracing_utils.Baggage`
         associated with the Transaction.
