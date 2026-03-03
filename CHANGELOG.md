@@ -17,6 +17,8 @@
 
 #### Other
 
+- Ensure custom data set on transactions via `set_data()` is emitted under `contexts.trace.data` (not dropped) by improving transaction trace context handling
+
 - (anthropic) Fix token accounting by @shellmayr in [#5490](https://github.com/getsentry/sentry-python/pull/5490)
 - (google-genai) Remove agent spans for simple requests by @alexander-alderman-webb in [#5443](https://github.com/getsentry/sentry-python/pull/5443)
 - (grpc) Read method from handler_call_details for grpcio >= 1.76 compat by @yeung108 in [#5521](https://github.com/getsentry/sentry-python/pull/5521)

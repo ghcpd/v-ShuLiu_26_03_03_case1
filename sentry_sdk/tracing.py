@@ -933,6 +933,34 @@ class Transaction(Span):
             op=("<" + self.op + "> " if self.op else ""), name=self.name
         )
 
+    def get_trace_context(self) -> "Dict[str, Any]":
+        """Return the dictionary that will be serialized under
+        ``contexts.trace`` for this transaction.
+
+        The base :class:`~sentry_sdk.tracing.Span.get_trace_context`
+        implementation only includes thread metadata when available.  For
+        transactions we additionally need to emit any custom data the user
+        has attached via :meth:`set_data` (and any flags) so that it shows up
+        under ``contexts.trace.data`` in the final event payload.  Without
+        this override, transaction data would silently vanish during
+        serialization.
+        """
+        # Start with the standard span trace context (this includes core
+        # identifiers and the dynamic sampling context).
+        rv = super().get_trace_context()
+
+        # Merge in any flags and data that have been set on the transaction.
+        # Calling ``super()`` may already have added a ``"data"`` key to
+        # ``rv`` containing thread metadata; updating in-place ensures we
+        # retain that information while also exporting transaction-specific
+        # values.
+        data = rv.get("data", {})
+        data.update(self._flags)
+        data.update(self._data)
+        if data:
+            rv["data"] = data
+        return rv
+
     def finish(
         self,
         scope: "Optional[sentry_sdk.Scope]" = None,
